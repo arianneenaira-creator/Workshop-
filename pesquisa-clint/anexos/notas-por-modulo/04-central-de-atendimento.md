@@ -944,7 +944,7 @@ Observação de datas: 20 artigos têm "Atualizado em 2026-09-16T13:2x" com minu
 16. Complexidade: média.
 17. Confiança: alta.
 
-### ATD-050 App mobile: navegação e Home
+### ATD-050 App mobile: menus e Home
 1. Nome: Barra de abas e tela inicial.
 2. Módulo: App Clint.
 3. Objetivo: acesso rápido às áreas principais. [C]

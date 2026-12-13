@@ -77,3 +77,13 @@ Nenhuma dessas observações diz o que o Studio Gestão tem ou não tem. Cada op
 Nada foi testado dentro do produto. O conteúdo dos vídeos não foi acessado, o blog estava fora do ar, a comunidade exige login e o quadro de sugestões está desativado. A versão nova da plataforma tem pouca documentação passo a passo, e as regras da Meta citadas podem ter mudado depois da data de cada artigo. As 69 perguntas que só uma conta responde estão no [documento 09](09-lacunas-de-investigacao.md), e o roteiro para respondê-las com dados fictícios está no [documento 10](10-plano-de-testes.md).
 
 Números como preços, créditos e limites foram transcritos das fontes oficiais com a data de cada uma. Não tenho como confirmá-los por fora, e eles devem ser conferidos na fonte primária antes de virar decisão.
+
+## Revisão final
+
+Antes de fechar, todos os documentos passaram por uma revisão cruzada, olhando omissões, contradições internas, inferências apresentadas como fato e links quebrados. Três correções saíram dela e já estão aplicadas em todos os arquivos.
+
+A primeira foi sobre assinatura de webhooks. A referência da API assina os eventos de SMS, voz e de mensagem recebida no WhatsApp, mas não assina os eventos de status do WhatsApp (enviado, entregue, lido, erro), e uma leitura anterior generalizava a assinatura para todos. A segunda foi sobre a unicidade de negócio: o "um negócio por contato em cada origem" está confirmado só quando um negócio é movido de origem pela API, já que o webhook em modo Criar sempre cria, então ele deixou de aparecer como regra geral. A terceira foi sobre o motivo `CONTACT_REPLIED` das mensagens agendadas, que a referência lista sem explicar, então o significado ficou marcado como inferência pelo nome.
+
+O que continua fraco, e vale ter em mente ao usar este material: a versão nova da plataforma tem pouquíssimas capturas de tela (das 30 páginas atualizadas depois de 20/09/2026, só 2 têm imagem, segundo a contagem feita no documento 06), a tela de agentes da versão nova só aparece em texto promocional, nenhum vídeo foi assistido e nada foi testado dentro do produto. O documento 04 traz uma lista própria de testes de IA, que se sobrepõe ao plano do documento 10; para executar, vale seguir o plano do documento 10, que reúne tudo com fases e regras de segurança.
+
+Uma nota de vocabulário: "Make", quando aparece, é o nome da plataforma de integração citada nos artigos da Clint (como em "Calendly via Make"), não tem relação com maquiagem.

@@ -56,12 +56,12 @@ Foram registradas 141 contradições ou desatualizações nas oito notas. A tabe
 | Onde se criam modelos de mensagem | Na Meta (2025) | Na própria Clint (https://ajuda.clint.digital/pt-BR/articles/15503467, 2026-07) | Recurso novo | T-WOC-03 |
 | Canal QR Code | "Os dois canais rodam pela API oficial" (https://ajuda.clint.digital/pt-BR/articles/12062792) | Documentação ativa do WhatsApp por QR Code, inclusive grupos, em 2026-11 | Os dois convivem | T-ATD-01 |
 | Teste gratuito | 7 dias | 14 dias para indicados de parceiro, 30 para alunos de embaixador | Regras por canal de entrada | Não testar; registrar |
-| 2FA | Nenhum artigo de conta cita 2FA para a web | O app mobile cita 2FA no login (nota 04, F.16) | Pode existir só no app ou em parte do login | L64 |
-| Permissões | Lista binária administrador x comum (2024) | Blocos e grupos personalizados (convite atual usa "Grupo de permissões") | Lista binária desatualizada | L63 |
+| 2FA | Nenhum artigo de conta cita 2FA para a web | O app mobile cita 2FA no login (nota 04, F.16) | Pode existir só no app ou em parte do login | L61 |
+| Permissões | Lista binária administrador x comum (2024) | Blocos e grupos personalizados (convite atual usa "Grupo de permissões") | Lista binária desatualizada | L60 |
 | Assento desativado | Continua ocupando assento | O assento pode ser usado por outra pessoa (mesmo artigo, https://ajuda.clint.digital/pt-BR/articles/13337037) | Ambíguo | T-EQP-04 |
 | Status em integração entre origens | Sempre chega como Aberto (https://ajuda.clint.digital/pt-BR/articles/6495685) | Mostra mudança para Ganho por webhook Clint para Clint (https://ajuda.clint.digital/pt-BR/articles/7884105) | O status vem da configuração do recebimento | T-INT-03 |
-| Lojas na recuperação de carrinho | Artigo promocional cita Shopify, Nuvemshop, Tray, VTEX, Loja Integrada, Bling | Nenhum artigo de integração para essas lojas | Promessa comercial ou integração nova sem manual | L62 |
-| Integrações com ERPs | Site lista TOTVS, SAP Business One, Senior, Sankhya, Omie, Bling, Conta Azul | Nenhum artigo de ajuda | Projeto sob demanda | L62 |
+| Lojas na recuperação de carrinho | Artigo promocional cita Shopify, Nuvemshop, Tray, VTEX, Loja Integrada, Bling | Nenhum artigo de integração para essas lojas | Promessa comercial ou integração nova sem manual | L59 |
+| Integrações com ERPs | Site lista TOTVS, SAP Business One, Senior, Sankhya, Omie, Bling, Conta Azul | Nenhum artigo de ajuda | Projeto sob demanda | L59 |
 
 Outras contradições menores, como nomes de menus que mudaram (Atendimento x Conversas, Conta x Configurações), passos numerados com saltos, trechos em espanhol no artigo da XGrow, notas internas publicadas por engano nos artigos do app e links para slugs antigos, estão listadas nas notas e não mudam decisões.
 
