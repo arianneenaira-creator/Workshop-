@@ -32,7 +32,7 @@ Fonte primária: referência OpenAPI 3.0.2 publicada no ReadMe, índice em https
 | WhatsApp Flow | `DRAFT`, `PUBLISHED`, `DEPRECATED`, `BLOCKED`, `THROTTLED`; categorias incluem `APPOINTMENT_BOOKING`, `LEAD_GENERATION`, `SURVEY` |
 
 ### 1.3 Regras de negócio reveladas pela API (Confirmada por documentação oficial)
-- **Um negócio por contato em cada origem.** Mover um negócio para outra origem falha com 409 `deal_already_in_origin` quando já existe ali um negócio com a mesma "identidade de contato" (hash do e-mail ou telefone). Um negócio removido continua ocupando a vaga. Fonte: https://clint-api.readme.io/reference/post_v1-deals-id
+- **Um negócio por contato em cada origem, ao mover.** Mover um negócio para outra origem falha com 409 `deal_already_in_origin` quando já existe ali um negócio com a mesma "identidade de contato" (hash do e-mail ou telefone). Um negócio removido continua ocupando a vaga. Fonte: https://clint-api.readme.io/reference/post_v1-deals-id
 - **Telefone congelado após validação no WhatsApp.** Contato validado no WhatsApp tem telefone imutável; sem flag, a atualização responde 200 e mantém o número antigo em silêncio. `force_phone_update` troca o número e, se houver conversa, cria um contato cópia que fica com o número antigo e a conversa. Número com menos de 11 dígitos (contando DDI) é recusado; número nacional é lido como brasileiro. Fonte: mesma URL.
 - **Janela de 24 horas.** Texto, mídia e botões só dentro da janela; fora dela, 400 `WINDOW_CLOSED`, sem fallback automático para template. Template pode ser enviado a qualquer momento se `APPROVED` ou `PENDING_VARIABLES` com todos os valores informados. Fontes: post_v2-messages-buttons, post_v2-messages-template.
 - **Carteira.** Envios pagos verificam saldo (`WALLET_INSUFFICIENT_BALANCE`, 402); mensagem agendada verifica o saldo na criação e de novo no envio. Fonte: post_v2-messages-scheduled.
@@ -51,7 +51,7 @@ Fonte primária: referência OpenAPI 3.0.2 publicada no ReadMe, índice em https
 - Uma URL de entrega por conta, compartilhada entre WhatsApp e SMS/voz.
 - Eventos de SMS/voz: `sms.delivered`, `sms.undelivered`, `sms.error`, `voice.answered`, `voice.no_answer`, `voice.failed`.
 - Eventos de WhatsApp: `sent`, `delivered`, `read`, `error`, `received` (este último pode não estar liberado para a conta: 403).
-- Assinatura HMAC: cabeçalho `X-Clint-Signature = "sha256=" + HMAC-SHA256("<X-Clint-Timestamp>.<rawBody>")`; segredo exibido uma única vez.
+- Assinatura HMAC (eventos de SMS e voz e o evento `received` do WhatsApp; os eventos de status do WhatsApp `sent`, `delivered`, `read`, `error` não são assinados, segundo https://clint-api.readme.io/reference/put_v2-webhooks-whatsapp): cabeçalho `X-Clint-Signature = "sha256=" + HMAC-SHA256("<X-Clint-Timestamp>.<rawBody>")`; segredo exibido uma única vez.
 - A lista de eventos enviada é sempre o conjunto completo (o que não for enviado é desinscrito).
 - **Não há, na referência, eventos de saída de CRM** (negócio criado, mudou de etapa, ganho, perdido). Webhooks de CRM aparecem na central de ajuda como ação de automação; ver notas do grupo de integrações.
 

@@ -49,7 +49,7 @@ A confiança é independente da classificação. Uma funcionalidade pode estar c
 
 ## Os achados que dependem de uma só fonte
 
-Algumas regras importantes aparecem em uma única fonte e merecem ser tratadas como frágeis até um teste confirmar. As principais são a suspensão de 30 minutos das automações quando o atendente responde (https://ajuda.clint.digital/pt-BR/articles/12070107, contradita por um artigo mais antigo), a regra de que excluir uma etapa num modelo usado por várias origens exclui a etapa em todas elas (https://ajuda.clint.digital/pt-BR/articles/10366387), a regra de um negócio por contato em cada origem (só na referência da API, https://clint-api.readme.io/reference/post_v1-deals-id) e a desativação do webhook de saída depois de 3 falhas (nota de integrações). Todas têm teste previsto no plano.
+Algumas regras importantes aparecem em uma única fonte e merecem ser tratadas como frágeis até um teste confirmar. As principais são a suspensão de 30 minutos das automações quando o atendente responde (https://ajuda.clint.digital/pt-BR/articles/12070107, contradita por um artigo mais antigo), a regra de que excluir uma etapa num modelo usado por várias origens exclui a etapa em todas elas (https://ajuda.clint.digital/pt-BR/articles/10366387), a recusa de mover um negócio para uma origem onde o contato já tem negócio (só na referência da API, https://clint-api.readme.io/reference/post_v1-deals-id) e a desativação do webhook de saída depois de 3 falhas (nota de integrações). Todas têm teste previsto no plano.
 
 ## Como atualizar a matriz depois dos testes
 

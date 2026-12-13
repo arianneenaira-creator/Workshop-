@@ -55,7 +55,7 @@ O menu principal visto em captura oficial tem Negócios, Contatos, Atividades, A
 | **Integrações** | Webhooks de entrada e saída, checkouts nativos, formulários, API pública | Integração, URL de webhook | [DOC] AJ 6495685, AJ 8265286, AJ 6560777 |
 | **Conta** | Usuários, assentos, permissões, moeda, idioma, fuso, plano, cobrança | Conta, Usuário, Grupo de usuários | [DOC] AJ 9762670, AJ 10305391, AJ 10593252 |
 | **Carteira Clint** | Saldo pré-pago em reais que paga IA, SMS, voz, WhatsApp Oficial e transcrições | Carteira, Lançamento | [DOC] AJ 12578508, AJ 17234890, AJ 12884043 |
-| **App mobile** | Negócios, Atendimentos, Indicadores, ligações, e-mail, Copiloto, notificações | (usa as entidades acima) | [DOC] AJ 15649348, AJ 15649366, AJ 15649345 |
+| **App mobile** | Negócios, Atendimentos, Indicadores, ligações, e-mail, Copiloto, notificações | (usa as entidades acima) | [DOC] AJ 15649366, AJ 15649345 |
 
 ### 2.2 Como os módulos se comunicam
 
@@ -517,7 +517,7 @@ Classificação: [DOC] para a tabela de transições (AJ 6560777) e para os cód
 | Configurações finais | tag fixa, etapa de criação, etapa de atualização, status, mover para outra origem | [DOC] | AJ 7884105 |
 | Histórico | aba Históricos com até 3 meses, status Sucesso, Erro ou Pendente, payload JSON copiável | [DOC] | AJ 13452350 |
 | Reprocessamento | botão para reprocessar depois de corrigir o mapeamento | [DOC] | AJ 13452350 |
-| Reprocessar algo já processado com sucesso gera duplicidade? | não documentado | [NI] | — |
+| Reprocessar algo já processado com sucesso gera duplicidade? | não documentado | [NI] | nenhuma fonte |
 | Autenticação | nenhuma documentada para webhook genérico; a posse da URL funciona como credencial. Tutoriais mandam deixar "Segredo" vazio (WooCommerce, Nutror) | [INF] | AJ 9279648, AJ 8570588 |
 | Riscos documentados | vários webhooks "Criar" para o mesmo aluno duplicam negócios (Cademí); cada disparo devolve o lead à etapa configurada (SellFlux) | [DOC] | notas de integrações, AJ 8557796, AJ 8809351 |
 | Webhook de entrada dispara automações | sim: quando outra ferramenta envia um evento, a Clint cria o negócio e dispara as automações | [DOC] (artigo-resumo) | AJ 8021667 |
@@ -532,7 +532,7 @@ Classificação: [DOC] para a tabela de transições (AJ 6560777) e para os cód
 | Cabeçalho | `Content-Type: application/json` | [DOC] | AJ 6495685 |
 | Corpo | campos escolhidos e renomeáveis; nomes padrão em snake_case com prefixo `contact_` e `deal_` (ex.: `contact_name`, `contact_email`, `contact_phone`, `deal_stage`, `deal_value`, `deal_status`) | [DOC] nos exemplos; convenção [INF] | AJ 8129107, AJ 8857756 |
 | Falhas | desativado após 3 falhas consecutivas | [DOC] | AJ 6495685, AJ 7884105, AJ 7967281 |
-| O que conta como falha, novas tentativas, aviso ao usuário, como reativar, log de envios | não documentados | [NI] | — |
+| O que conta como falha, novas tentativas, aviso ao usuário, como reativar, log de envios | não documentados | [NI] | nenhuma fonte |
 | Autenticação ou assinatura | **nenhuma documentada** | [DOC] para o que é dito; ausência [NV] | AJ 6495685 |
 | Bidirecionalidade | montada com duas integrações (Enviar e Receber), por exemplo BotConversa | [DOC] | AJ 8106259 |
 
@@ -787,13 +787,203 @@ O código do Studio Gestão ainda não foi auditado; nada abaixo afirma que algo
 
 ### A.1 Artigos da central de ajuda
 
-URLS_PLACEHOLDER
+- AJ 4891402: https://ajuda.clint.digital/pt-BR/articles/4891402-como-alterar-o-status-de-um-negocio (atualizado em 11/09/2024)
+- AJ 4891422: https://ajuda.clint.digital/pt-BR/articles/4891422-como-excluir-um-negocio-ou-contato (atualizado em 09/05/2025)
+- AJ 4895554: https://ajuda.clint.digital/pt-BR/articles/4895554-como-oganizar-e-preencher-campos (atualizado em 12/09/2024)
+- AJ 5599489: https://ajuda.clint.digital/pt-BR/articles/5599489-como-configurar-os-seus-motivos-de-perda (atualizado em 09/05/2025)
+- AJ 5679776: https://ajuda.clint.digital/pt-BR/articles/5679776-como-alterar-o-e-mail-do-contato (atualizado em 12/09/2024)
+- AJ 5746309: https://ajuda.clint.digital/pt-BR/articles/5746309-como-criar-um-lembrete (atualizado em 09/06/2026)
+- AJ 5764258: https://ajuda.clint.digital/pt-BR/articles/5764258-tour-pela-origem (atualizado em 16/09/2026)
+- AJ 5945703: https://ajuda.clint.digital/pt-BR/articles/5945703-modulo-de-contatos-visao-geral (atualizado em 16/09/2026)
+- AJ 6170675: https://ajuda.clint.digital/pt-BR/articles/6170675-como-fazer-uma-campaha-de-sms (atualizado em 16/09/2026)
+- AJ 6170676: https://ajuda.clint.digital/pt-BR/articles/6170676-como-fazer-disparo-de-mensagem-de-voz-em-massa (atualizado em 16/09/2026)
+- AJ 6359355: https://ajuda.clint.digital/pt-BR/articles/6359355-hotmart-como-integrar-seu-checkout (atualizado em 16/09/2026)
+- AJ 6495685: https://ajuda.clint.digital/pt-BR/articles/6495685-como-integrar-a-clint-com-outras-plataformas-via-webhook (atualizado em 16/09/2026)
+- AJ 6495688: https://ajuda.clint.digital/pt-BR/articles/6495688-como-integrar-o-elementor-com-a-clint (atualizado em 02/06/2025)
+- AJ 6560777: https://ajuda.clint.digital/pt-BR/articles/6560777-regras-de-negocios-integracoes-com-plataformas-de-checkout (atualizado em 16/09/2026)
+- AJ 6634184: https://ajuda.clint.digital/pt-BR/articles/6634184-como-fazer-a-mescla-de-contatos (atualizado em 16/09/2026)
+- AJ 6752091: https://ajuda.clint.digital/pt-BR/articles/6752091-herospark-como-integrar-seu-checkout (atualizado em 16/09/2026)
+- AJ 6863713: https://ajuda.clint.digital/pt-BR/articles/6863713-como-fazer-exportacao-de-contatos (atualizado em 16/09/2026)
+- AJ 6879867: https://ajuda.clint.digital/pt-BR/articles/6879867-como-gerenciar-tags (atualizado em 16/09/2026)
+- AJ 7142808: https://ajuda.clint.digital/pt-BR/articles/7142808-negocios-arquivados (atualizado em 20/03/2023)
+- AJ 7884105: https://ajuda.clint.digital/pt-BR/articles/7884105-como-configurar-um-webhook-da-clint-para-a-clint-para-atualizar-negocios (atualizado em 16/09/2026)
+- AJ 7897396: https://ajuda.clint.digital/pt-BR/articles/7897396-regras-de-dono-do-negocio (atualizado em 12/09/2024)
+- AJ 7967281: https://ajuda.clint.digital/pt-BR/articles/7967281-como-criar-webhook-da-clint-para-a-clint-a-partir-de-um-gatilho (atualizado em 15/05/2025)
+- AJ 8021667: https://ajuda.clint.digital/pt-BR/articles/8021667-o-que-e-a-clint (atualizado em 28/10/2026)
+- AJ 8029136: https://ajuda.clint.digital/pt-BR/articles/8029136-como-funcionam-os-disparos-de-mensagens-de-voz (atualizado em 16/09/2026)
+- AJ 8029599: https://ajuda.clint.digital/pt-BR/articles/8029599-entenda-os-relatorios-das-campanhas-de-sms (atualizado em 16/09/2026)
+- AJ 8029618: https://ajuda.clint.digital/pt-BR/articles/8029618-como-fazer-disparo-de-sms-flash (atualizado em 16/09/2026)
+- AJ 8047251: https://ajuda.clint.digital/pt-BR/articles/8047251-login-e-seguranca (atualizado em 16/09/2026)
+- AJ 8092285: https://ajuda.clint.digital/pt-BR/articles/8092285-entenda-a-diferenca-de-contato-e-negocio (atualizado em 16/09/2026)
+- AJ 8106259: https://ajuda.clint.digital/pt-BR/articles/8106259-como-integrar-a-clint-com-o-botconversa-para-o-envio-de-mensagens (atualizado em 26/02/2025)
+- AJ 8112938: https://ajuda.clint.digital/pt-BR/articles/8112938-entenda-o-que-sao-agrupadores-de-origens (atualizado em 16/09/2026)
+- AJ 8113576: https://ajuda.clint.digital/pt-BR/articles/8113576-como-organizar-suas-origens (atualizado em 16/09/2026)
+- AJ 8113895: https://ajuda.clint.digital/pt-BR/articles/8113895-distribuicao-de-dono-automatica (atualizado em 16/09/2026)
+- AJ 8114083: https://ajuda.clint.digital/pt-BR/articles/8114083-permissao-de-usuarios-por-origem (atualizado em 16/09/2026)
+- AJ 8129107: https://ajuda.clint.digital/pt-BR/articles/8129107-como-atualizar-uma-planilha-do-google-sheets-enviando-dados-atraves-da-clint (atualizado em 11/09/2024)
+- AJ 8156771: https://ajuda.clint.digital/pt-BR/articles/8156771-como-gerenciar-sua-caixa-de-entrada-do-whatsapp (atualizado em 16/09/2026)
+- AJ 8156772: https://ajuda.clint.digital/pt-BR/articles/8156772-como-configurar-um-novo-canal-de-comunicacao (atualizado em 16/09/2026)
+- AJ 8265286: https://ajuda.clint.digital/pt-BR/articles/8265286-diferenca-de-integracoes-nativas-e-nao-nativas (atualizado em 30/11/2023)
+- AJ 8306932: https://ajuda.clint.digital/pt-BR/articles/8306932-como-configurar-os-setores-de-atendimento-no-whatsapp (atualizado em 16/09/2026)
+- AJ 8380801: https://ajuda.clint.digital/pt-BR/articles/8380801-como-adicionar-um-dashboard-de-indicadores-na-clint (atualizado em 16/09/2026)
+- AJ 8456934: https://ajuda.clint.digital/pt-BR/articles/8456934-como-importar-contatos-na-clint (atualizado em 03/03/2026)
+- AJ 8499791: https://ajuda.clint.digital/pt-BR/articles/8499791-como-enviar-arquivos-no-novo-modulo-de-atendimento (atualizado em 15/04/2024)
+- AJ 8557796: https://ajuda.clint.digital/pt-BR/articles/8557796-como-integrar-a-cademi-com-a-clint (atualizado em 05/09/2024)
+- AJ 8570588: https://ajuda.clint.digital/pt-BR/articles/8570588-como-integrar-a-nutror-com-a-clint (atualizado em 31/07/2026)
+- AJ 8612839: https://ajuda.clint.digital/pt-BR/articles/8612839-o-que-significa-a-frase-aguardando-essa-mensagem-isso-pode-demorar-um-pouco (atualizado em 28/01/2026)
+- AJ 8637936: https://ajuda.clint.digital/pt-BR/articles/8637936-como-integrar-a-n8n-com-a-clint (atualizado em 05/09/2024)
+- AJ 8646605: https://ajuda.clint.digital/pt-BR/articles/8646605-yampi-como-integrar-seu-checkout (atualizado em 12/09/2024)
+- AJ 8653427: https://ajuda.clint.digital/pt-BR/articles/8653427-como-integrar-a-zapier-com-a-clint (atualizado em 23/05/2025)
+- AJ 8680064: https://ajuda.clint.digital/pt-BR/articles/8680064-como-mapear-dono-do-negocio-nas-integracoes-via-webhook (atualizado em 11/09/2024)
+- AJ 8688226: https://ajuda.clint.digital/pt-BR/articles/8688226-como-arquivar-um-dispositivo-e-manter-o-historico-na-clint (atualizado em 29/09/2025)
+- AJ 8711973: https://ajuda.clint.digital/pt-BR/articles/8711973-como-alterar-as-permissoes-de-usuario-no-instagram-no-atendimento-da-clint (atualizado em 11/09/2024)
+- AJ 8809351: https://ajuda.clint.digital/pt-BR/articles/8809351-como-integrar-o-sellflux-com-a-clint (atualizado em 26/02/2025)
+- AJ 8857756: https://ajuda.clint.digital/pt-BR/articles/8857756-asaas-enviando-gatilho-para-criar-uma-nova-cobranca (atualizado em 31/07/2026)
+- AJ 9015029: https://ajuda.clint.digital/pt-BR/articles/9015029-como-criar-negocios-automaticos-atraves-do-whatsapp-ou-instagram-na-clint (atualizado em 16/07/2026)
+- AJ 9279648: https://ajuda.clint.digital/pt-BR/articles/9279648-como-integrar-o-woocommerce-com-a-clint (atualizado em 08/05/2024)
+- AJ 9402483: https://ajuda.clint.digital/pt-BR/articles/9402483-conversas-duplicadas-no-whatsapp (atualizado em 10/06/2024)
+- AJ 9462866: https://ajuda.clint.digital/pt-BR/articles/9462866-como-criar-modelos-de-mensagem-para-o-whatsapp-oficial-com-variaveis-personalizadas (atualizado em 03/04/2025)
+- AJ 9497120: https://ajuda.clint.digital/pt-BR/articles/9497120-como-integrar-o-nicochat-com-a-clint (atualizado em 05/09/2024)
+- AJ 9511972: https://ajuda.clint.digital/pt-BR/articles/9511972-hubla-como-integrar-seu-checkout (atualizado em 12/09/2024)
+- AJ 9518759: https://ajuda.clint.digital/pt-BR/articles/9518759-como-funcionam-as-janelas-de-conversacao-no-whatsapp-oficial (atualizado em 06/02/2026)
+- AJ 9558316: https://ajuda.clint.digital/pt-BR/articles/9558316-xgrow-como-integrar-seu-checkout (atualizado em 06/02/2025)
+- AJ 9612709: https://ajuda.clint.digital/pt-BR/articles/9612709-como-alterar-o-telefone-do-contato (atualizado em 15/07/2024)
+- AJ 9741298: https://ajuda.clint.digital/pt-BR/articles/9741298-como-funciona-um-negocio (atualizado em 01/07/2026)
+- AJ 9762670: https://ajuda.clint.digital/pt-BR/articles/9762670-permissoes-de-usuarios (atualizado em 26/08/2024)
+- AJ 9827111: https://ajuda.clint.digital/pt-BR/articles/9827111-como-fazer-a-mescla-de-instagram (atualizado em 11/09/2024)
+- AJ 9917512: https://ajuda.clint.digital/pt-BR/articles/9917512-regras-de-mensagens-do-instagram (atualizado em 28/01/2026)
+- AJ 10305391: https://ajuda.clint.digital/pt-BR/articles/10305391-como-alterar-a-moeda-na-clint (atualizado em 15/01/2025)
+- AJ 10362123: https://ajuda.clint.digital/pt-BR/articles/10362123-como-funciona-a-central-de-modelos-da-clint (atualizado em 29/01/2025)
+- AJ 10365143: https://ajuda.clint.digital/pt-BR/articles/10365143-como-criar-um-novo-modelo-de-etapas-e-atividades-na-central-de-modelos (atualizado em 08/10/2025)
+- AJ 10370330: https://ajuda.clint.digital/pt-BR/articles/10370330-como-funcionam-as-atividades-dentro-de-um-um-negocio (atualizado em 05/08/2025)
+- AJ 10374984: https://ajuda.clint.digital/pt-BR/articles/10374984-como-compartilhar-e-importar-um-modelo-de-etapas-e-atividades-da-clint (atualizado em 29/01/2025)
+- AJ 10508818: https://ajuda.clint.digital/pt-BR/articles/10508818-como-editar-customizar-ou-excluir-uma-visao-unica-de-origens (atualizado em 18/02/2025)
+- AJ 10514043: https://ajuda.clint.digital/pt-BR/articles/10514043-como-funciona-a-visao-unica-de-origens (atualizado em 28/02/2025)
+- AJ 10593252: https://ajuda.clint.digital/pt-BR/articles/10593252-como-alterar-o-fuso-horario-da-sua-conta (atualizado em 19/02/2025)
+- AJ 11146305: https://ajuda.clint.digital/pt-BR/articles/11146305-como-funciona-o-modulo-de-automacoes-na-clint (atualizado em 17/03/2026)
+- AJ 11155266: https://ajuda.clint.digital/pt-BR/articles/11155266-como-fazer-uma-campanha-de-whatsapp-oficial (atualizado em 17/07/2026)
+- AJ 11158267: https://ajuda.clint.digital/pt-BR/articles/11158267-entenda-os-relatorios-das-campanhas-de-whatsapp-oficial (atualizado em 17/09/2025)
+- AJ 11200658: https://ajuda.clint.digital/pt-BR/articles/11200658-como-funciona-a-api-da-clint (atualizado em 01/07/2026)
+- AJ 11334931: https://ajuda.clint.digital/pt-BR/articles/11334931-por-que-um-contato-pode-ter-mais-de-um-negocio-em-andamento-na-clint (atualizado em 09/05/2025)
+- AJ 11642894: https://ajuda.clint.digital/pt-BR/articles/11642894-como-funciona-o-modulo-de-atividades-da-clint (atualizado em 01/07/2026)
+- AJ 11672609: https://ajuda.clint.digital/pt-BR/articles/11672609-boas-praticas-em-automacoes (atualizado em 28/06/2025)
+- AJ 11696903: https://ajuda.clint.digital/pt-BR/articles/11696903-nova-politica-de-cobranca-do-whatsapp-business-o-que-voce-precisa-saber-a-partir-de-1%C2%BA-de-julho-de-2025 (atualizado em 02/07/2025)
+- AJ 11704970: https://ajuda.clint.digital/pt-BR/articles/11704970-como-alterar-data-e-hora-das-atividades (atualizado em 04/07/2025)
+- AJ 11950700: https://ajuda.clint.digital/pt-BR/articles/11950700-como-fazer-agendamento-de-mensagem-com-modelos-do-whatsapp-oficial (atualizado em 19/09/2025)
+- AJ 11970306: https://ajuda.clint.digital/pt-BR/articles/11970306-acoes-em-automacoes-veja-tudo-o-que-e-possivel-fazer (atualizado em 28/07/2026)
+- AJ 12044946: https://ajuda.clint.digital/pt-BR/articles/12044946-como-incluir-conversacao-por-ia-no-seu-fluxo-de-automacao (atualizado em 01/07/2026)
+- AJ 12052502: https://ajuda.clint.digital/pt-BR/articles/12052502-como-criar-editar-ou-excluir-um-agente-de-ia (atualizado em 22/01/2026)
+- AJ 12052517: https://ajuda.clint.digital/pt-BR/articles/12052517-como-construir-uma-base-de-conhecimento-para-o-seu-agente-de-ia (atualizado em 23/08/2025)
+- AJ 12062792: https://ajuda.clint.digital/pt-BR/articles/12062792-a-clint-e-um-crm-com-ia-que-atende-instagram-direct-e-whatsapp-no-mesmo-lugar (atualizado em 07/12/2026)
+- AJ 12069761: https://ajuda.clint.digital/pt-BR/articles/12069761-como-funciona-a-cobranca-de-interacoes-de-ia (atualizado em 28/01/2026)
+- AJ 12070107: https://ajuda.clint.digital/pt-BR/articles/12070107-como-suspender-as-automacoes-para-um-contato-especifico (atualizado em 15/01/2026)
+- AJ 12578508: https://ajuda.clint.digital/pt-BR/articles/12578508-carteira-clint-o-que-e (atualizado em 08/07/2026)
+- AJ 12597455: https://ajuda.clint.digital/pt-BR/articles/12597455-como-editar-a-data-de-no-show (atualizado em 16/10/2025)
+- AJ 12844101: https://ajuda.clint.digital/pt-BR/articles/12844101-modulo-de-automacoes-visao-geral (atualizado em 20/04/2026)
+- AJ 12860999: https://ajuda.clint.digital/pt-BR/articles/12860999-como-habilitar-a-recarga-automatica-na-sua-carteira-clint (atualizado em 24/04/2026)
+- AJ 12884043: https://ajuda.clint.digital/pt-BR/articles/12884043-o-que-acontece-com-suas-automacoes-quando-o-saldo-da-carteira-clint-esta-negativo (atualizado em 24/04/2026)
+- AJ 12885024: https://ajuda.clint.digital/pt-BR/articles/12885024-como-remover-um-modelo-de-mensagem-de-whatsapp-oficial-na-clint (atualizado em 27/11/2025)
+- AJ 12893406: https://ajuda.clint.digital/pt-BR/articles/12893406-gatilhos-em-automacoes-veja-como-configurar-acoes-que-iniciam-um-fluxo (atualizado em 02/03/2026)
+- AJ 12945864: https://ajuda.clint.digital/pt-BR/articles/12945864-o-que-sao-jid-e-lid-no-whatsapp-e-como-isso-impacta-sua-conta-da-clint (atualizado em 28/11/2025)
+- AJ 13122286: https://ajuda.clint.digital/pt-BR/articles/13122286-como-configurar-a-forma-de-pagamento-do-whatsapp-oficial-dentro-da-meta (atualizado em 10/12/2025)
+- AJ 13123117: https://ajuda.clint.digital/pt-BR/articles/13123117-anexos-em-contatos (atualizado em 17/12/2025)
+- AJ 13368061: https://ajuda.clint.digital/pt-BR/articles/13368061-coexistencia-no-whatsapp-oficial-saiba-como-usar-o-whatsapp-business-app-junto-com-a-clint (atualizado em 21/07/2026)
+- AJ 13452350: https://ajuda.clint.digital/pt-BR/articles/13452350-historico-de-webhooks-nas-integracoes-da-origem (atualizado em 21/01/2026)
+- AJ 13455783: https://ajuda.clint.digital/pt-BR/articles/13455783-modelos-de-ia-e-temperatura-para-suas-automacoes-na-clint (atualizado em 26/01/2026)
+- AJ 13612949: https://ajuda.clint.digital/pt-BR/articles/13612949-como-conectar-um-novo-dispositivo-de-whatsapp-oficial-na-clint (atualizado em 09/02/2026)
+- AJ 13632759: https://ajuda.clint.digital/pt-BR/articles/13632759-como-migrar-seu-numero-whatsapp-oficial-de-outra-plataforma-para-a-clint (atualizado em 13/10/2026)
+- AJ 13701697: https://ajuda.clint.digital/pt-BR/articles/13701697-regras-e-comportamentos-da-coexistencia-de-whatsapp-oficial (atualizado em 02/03/2026)
+- AJ 13762374: https://ajuda.clint.digital/pt-BR/articles/13762374-como-acompanhar-metas-e-projecoes-nos-indicadores (atualizado em 17/03/2026)
+- AJ 13892138: https://ajuda.clint.digital/pt-BR/articles/13892138-como-criar-um-novo-fluxo-de-automacao-na-clint (atualizado em 02/07/2026)
+- AJ 13916097: https://ajuda.clint.digital/pt-BR/articles/13916097-como-criar-uma-nova-origem-de-negocios (atualizado em 04/03/2026)
+- AJ 13918694: https://ajuda.clint.digital/pt-BR/articles/13918694-como-fazer-uma-nova-integracao-na-clint (atualizado em 04/03/2026)
+- AJ 13942104: https://ajuda.clint.digital/pt-BR/articles/13942104-como-realizar-a-migracao-para-a-linha-de-credito-da-clint (atualizado em 31/03/2026)
+- AJ 14050475: https://ajuda.clint.digital/pt-BR/articles/14050475-entenda-os-limites-diarios-de-envio-de-mensagens-no-whatsapp-oficial (atualizado em 12/03/2026)
+- AJ 14659449: https://ajuda.clint.digital/pt-BR/articles/14659449-campos-obrigatorios-por-origem (atualizado em 17/04/2026)
+- AJ 14785197: https://ajuda.clint.digital/pt-BR/articles/14785197-eduzz-como-integrar-seu-checkout (atualizado em 23/06/2026)
+- AJ 14978921: https://ajuda.clint.digital/pt-BR/articles/14978921-como-usar-o-gatilho-de-campos-em-automacoes (atualizado em 05/05/2026)
+- AJ 14998038: https://ajuda.clint.digital/pt-BR/articles/14998038-como-usar-gatilho-de-click-to-whatsapp (atualizado em 19/05/2026)
+- AJ 15263583: https://ajuda.clint.digital/pt-BR/articles/15263583-como-utilizar-a-acao-enviar-conversao-para-meta-ads-nas-automacoes-da-clint (atualizado em 25/06/2026)
+- AJ 15345388: https://ajuda.clint.digital/pt-BR/articles/15345388-como-usar-gatilho-de-tempo-na-etapa (atualizado em 09/06/2026)
+- AJ 15345418: https://ajuda.clint.digital/pt-BR/articles/15345418-campo-de-ddi-na-importacao-de-contatos-negocios-e-campanhas-de-whatsapp (atualizado em 02/06/2026)
+- AJ 15426494: https://ajuda.clint.digital/pt-BR/articles/15426494-como-integrar-sua-conta-microsoft-com-a-clint (atualizado em 09/06/2026)
+- AJ 15436623: https://ajuda.clint.digital/pt-BR/articles/15436623-como-usar-gatilho-baseado-em-data (atualizado em 09/06/2026)
+- AJ 15460229: https://ajuda.clint.digital/pt-BR/articles/15460229-atrasos-em-automacoes-como-pausar-seu-fluxo-no-momento-certo (atualizado em 11/06/2026)
+- AJ 15502817: https://ajuda.clint.digital/pt-BR/articles/15502817-automacao-nova-condicao-possui-nao-possui-negocio (atualizado em 15/06/2026)
+- AJ 15503467: https://ajuda.clint.digital/pt-BR/articles/15503467-como-gerenciar-seus-modelos-de-mensagem-diretamente-na-clint-sem-precisar-acessar-o-gerenciador-da-meta (atualizado em 01/07/2026)
+- AJ 15649345: https://ajuda.clint.digital/pt-BR/articles/15649345-como-fazer-login-no-app-da-clint (atualizado em 30/07/2026)
+- AJ 15649366: https://ajuda.clint.digital/pt-BR/articles/15649366-atendimentos-no-app-respondendo-conversas-pelo-celular (atualizado em 03/08/2026)
+- AJ 15961131: https://ajuda.clint.digital/pt-BR/articles/15961131-como-criar-um-fluxo-de-automacao-em-campanhas-de-whatsapp (atualizado em 17/07/2026)
+- AJ 16074880: https://ajuda.clint.digital/pt-BR/articles/16074880-como-usar-o-instagram-nas-automacoes-da-clint (atualizado em 27/07/2026)
+- AJ 16107937: https://ajuda.clint.digital/pt-BR/articles/16107937-como-tratar-mensagens-nao-entregues-pela-meta-e-contatos-sem-resposta-nas-automacoes-de-whatsapp (atualizado em 29/07/2026)
+- AJ 16110916: https://ajuda.clint.digital/pt-BR/articles/16110916-como-mudar-o-status-do-atendimento-em-fluxos-de-automacao (atualizado em 29/07/2026)
+- AJ 17152245: https://ajuda.clint.digital/pt-BR/articles/17152245-como-criar-e-editar-um-indicador-personalizado (atualizado em 24/09/2026)
+- AJ 17234890: https://ajuda.clint.digital/pt-BR/articles/17234890-quanto-custam-as-mensagens-do-whatsapp-oficial-e-como-sao-cobradas (atualizado em 30/09/2026)
+- AJ 17604347: https://ajuda.clint.digital/pt-BR/articles/17604347-qual-e-a-diferenca-entre-a-versao-anterior-e-a-nova-versao-da-clint (atualizado em 14/10/2026)
+- AJ 18317873: https://ajuda.clint.digital/pt-BR/articles/18317873-como-usar-grupos-de-whatsapp-no-atendimento (atualizado em 09/11/2026)
+- AJ 18493316: https://ajuda.clint.digital/pt-BR/articles/18493316-a-clint-cobra-em-reais-crm-com-whatsapp-sem-variacao-do-dolar (atualizado em 18/11/2026)
+- AJ 18514574: https://ajuda.clint.digital/pt-BR/articles/18514574-a-clint-e-um-crm-com-ia-que-ja-vem-com-whatsapp-e-instagram-pela-api-oficial-da-meta (atualizado em 19/11/2026)
+- AJ 18514631: https://ajuda.clint.digital/pt-BR/articles/18514631-a-clint-e-um-crm-com-ia-que-monta-o-funil-de-vendas-sozinho-ao-comecar-a-usar (atualizado em 19/11/2026)
+- AJ 18594697: https://ajuda.clint.digital/pt-BR/articles/18594697-a-clint-e-um-crm-com-ia-que-responde-e-qualifica-leads-no-whatsapp-na-hora-inclusive-fora-do-horario-comercial (atualizado em 25/11/2026)
+- AJ 18621500: https://ajuda.clint.digital/pt-BR/articles/18621500-a-clint-e-um-crm-com-ia-que-faz-follow-up-automatico-e-nao-deixa-o-lead-esfriar-no-whatsapp (atualizado em 26/11/2026)
+- AJ 18669172: https://ajuda.clint.digital/pt-BR/articles/18669172-a-clint-e-um-crm-com-ia-que-substitui-o-chatbot-do-whatsapp-por-agente-de-ia (atualizado em 30/11/2026)
+- AJ 18700179: https://ajuda.clint.digital/pt-BR/articles/18700179-a-clint-e-um-crm-com-ia-para-agencias-e-consultorias-gerenciarem-leads-de-varios-clientes (atualizado em 02/12/2026)
+- AJ 18938513: https://ajuda.clint.digital/pt-BR/articles/18938513-a-clint-e-um-crm-com-ia-que-recupera-carrinho-abandonado-pelo-whatsapp (atualizado em 08/12/2026)
 
 ### A.2 Referência da API
 
 Base: `https://clint-api.readme.io/reference/<operação>`. Operações citadas:
 
-API_PLACEHOLDER
+- delete_v2-activities-id: https://clint-api.readme.io/reference/delete_v2-activities-id
+- delete_v2-campaigns-scheduled-id: https://clint-api.readme.io/reference/delete_v2-campaigns-scheduled-id
+- get_v1-account-fields: https://clint-api.readme.io/reference/get_v1-account-fields
+- get_v1-deals: https://clint-api.readme.io/reference/get_v1-deals
+- get_v1-lost-status: https://clint-api.readme.io/reference/get_v1-lost-status
+- get_v1-origins: https://clint-api.readme.io/reference/get_v1-origins
+- get_v1-users: https://clint-api.readme.io/reference/get_v1-users
+- get_v2-activities: https://clint-api.readme.io/reference/get_v2-activities
+- get_v2-activities-id: https://clint-api.readme.io/reference/get_v2-activities-id
+- get_v2-campaigns-scheduled-id: https://clint-api.readme.io/reference/get_v2-campaigns-scheduled-id
+- get_v2-channel-accounts: https://clint-api.readme.io/reference/get_v2-channel-accounts
+- get_v2-chats-contact-contactid: https://clint-api.readme.io/reference/get_v2-chats-contact-contactid
+- get_v2-chats-id: https://clint-api.readme.io/reference/get_v2-chats-id
+- get_v2-dashboards-id: https://clint-api.readme.io/reference/get_v2-dashboards-id
+- get_v2-dashboards-id-data: https://clint-api.readme.io/reference/get_v2-dashboards-id-data
+- get_v2-deals-id-history: https://clint-api.readme.io/reference/get_v2-deals-id-history
+- get_v2-messages-chat-chatid: https://clint-api.readme.io/reference/get_v2-messages-chat-chatid
+- get_v2-messages-id: https://clint-api.readme.io/reference/get_v2-messages-id
+- get_v2-messages-scheduled: https://clint-api.readme.io/reference/get_v2-messages-scheduled
+- get_v2-transcriptions: https://clint-api.readme.io/reference/get_v2-transcriptions
+- get_v2-webhooks-whatsapp: https://clint-api.readme.io/reference/get_v2-webhooks-whatsapp
+- patch_v2-campaigns-scheduled-id: https://clint-api.readme.io/reference/patch_v2-campaigns-scheduled-id
+- post_v1-contacts: https://clint-api.readme.io/reference/post_v1-contacts
+- post_v1-contacts-id: https://clint-api.readme.io/reference/post_v1-contacts-id
+- post_v1-contacts-id-attachments: https://clint-api.readme.io/reference/post_v1-contacts-id-attachments
+- post_v1-contacts-id-attachments-upload-url: https://clint-api.readme.io/reference/post_v1-contacts-id-attachments-upload-url
+- post_v1-deals: https://clint-api.readme.io/reference/post_v1-deals
+- post_v1-deals-id: https://clint-api.readme.io/reference/post_v1-deals-id
+- post_v1-organizations-id: https://clint-api.readme.io/reference/post_v1-organizations-id
+- post_v1-tags: https://clint-api.readme.io/reference/post_v1-tags
+- post_v2-activities: https://clint-api.readme.io/reference/post_v2-activities
+- post_v2-activities-id-complete: https://clint-api.readme.io/reference/post_v2-activities-id-complete
+- post_v2-chats-id: https://clint-api.readme.io/reference/post_v2-chats-id
+- post_v2-chats-id-typing: https://clint-api.readme.io/reference/post_v2-chats-id-typing
+- post_v2-messages-audio: https://clint-api.readme.io/reference/post_v2-messages-audio
+- post_v2-messages-buttons: https://clint-api.readme.io/reference/post_v2-messages-buttons
+- post_v2-messages-direct-send: https://clint-api.readme.io/reference/post_v2-messages-direct-send
+- post_v2-messages-note: https://clint-api.readme.io/reference/post_v2-messages-note
+- post_v2-messages-scheduled: https://clint-api.readme.io/reference/post_v2-messages-scheduled
+- post_v2-messages-template: https://clint-api.readme.io/reference/post_v2-messages-template
+- post_v2-messages-text: https://clint-api.readme.io/reference/post_v2-messages-text
+- post_v2-sms: https://clint-api.readme.io/reference/post_v2-sms
+- post_v2-sms-bulk: https://clint-api.readme.io/reference/post_v2-sms-bulk
+- post_v2-voice-audios: https://clint-api.readme.io/reference/post_v2-voice-audios
+- post_v2-voice-bulk: https://clint-api.readme.io/reference/post_v2-voice-bulk
+- post_v2-whatsapp-flows: https://clint-api.readme.io/reference/post_v2-whatsapp-flows
+- post_v2-whatsapp-flows-flow-id-publish: https://clint-api.readme.io/reference/post_v2-whatsapp-flows-flow-id-publish
+- put_v2-message-templates-id-variables: https://clint-api.readme.io/reference/put_v2-message-templates-id-variables
+- put_v2-webhooks: https://clint-api.readme.io/reference/put_v2-webhooks
+- put_v2-webhooks-whatsapp: https://clint-api.readme.io/reference/put_v2-webhooks-whatsapp
 
 Índice da referência: https://clint-api.readme.io/llms.txt. Inventário completo das 90 operações: `anexos/api-endpoints.csv`.
 

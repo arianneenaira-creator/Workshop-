@@ -525,11 +525,11 @@ Fichas completas em [00-api-site-e-fontes-externas.md](anexos/notas-por-modulo/0
 | ID | Funcionalidade | Status | Plano ou restrição | Complexidade | Confiança | Fonte |
 |---|---|---|---|---|---|---|
 | API-001 | Autenticação por token de conta com escopos | Doc. oficial | Escopos citados em operações v2; onde configurar escopos não documentado | média | alta | [link](https://clint-api.readme.io/llms.txt) |
-| API-002 | Um negócio por contato em cada origem (409 deal_already_in_origin) | Doc. oficial | Negócio removido continua ocupando a vaga | média | alta | [link](https://clint-api.readme.io/reference/post_v1-deals-id) |
+| API-002 | Recusa ao mover negócio para origem onde o contato já tem negócio (409 deal_already_in_origin) | Doc. oficial | Negócio removido continua ocupando a vaga | média | alta | [link](https://clint-api.readme.io/reference/post_v1-deals-id) |
 | API-003 | Telefone congelado após validação no WhatsApp e force_phone_update | Doc. oficial | Menos de 11 dígitos com DDI é recusado | média | alta | [link](https://clint-api.readme.io/reference/post_v1-deals-id) |
 | API-004 | Mensagem agendada com cancelamento por resposta, janela ou template | Doc. oficial | Mínimo 5 min, máximo 90 dias; saldo verificado na criação e no envio | média | alta | [link](https://clint-api.readme.io/reference/post_v2-messages-scheduled) |
 | API-005 | Janela de 24 horas sem fallback automático para template | Doc. oficial | 400 WINDOW_CLOSED | baixa | alta | [link](https://clint-api.readme.io/reference/post_v2-messages-template) |
-| API-006 | Webhooks de saída assinados com HMAC para WhatsApp, SMS e voz | Doc. oficial | Uma URL por conta; sem eventos de CRM na referência | média | alta | [link](https://clint-api.readme.io/llms.txt) |
+| API-006 | Webhooks de saída para WhatsApp, SMS e voz, com HMAC em SMS, voz e mensagens recebidas (status do WhatsApp sem assinatura) | Doc. oficial | Uma URL por conta; sem eventos de CRM na referência | média | alta | [link](https://clint-api.readme.io/llms.txt) |
 | API-007 | Orquestração de conversa entre apps parceiros (idle/owned) | Doc. oficial | 409 THREAD_NOT_OWNED; posse expira em 24 h | alta | alta | [link](https://clint-api.readme.io/reference/get_v2-chats-contact-contactid) |
 | API-008 | Indicador digitando acionável por integração | Doc. oficial | Até 25 s; uma chamada a cada 10 s por chat | baixa | alta | [link](https://clint-api.readme.io/reference/post_v2-chats-id-typing) |
 | API-009 | Histórico do negócio com resumo pronto em português | Doc. oficial | Inclui eventos de integração | média | alta | [link](https://clint-api.readme.io/llms.txt) |

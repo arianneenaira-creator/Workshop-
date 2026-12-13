@@ -46,7 +46,7 @@ As campanhas cobrem WhatsApp com modelo aprovado, SMS, SMS Flash e mensagem de v
 
 Funil por origem com etapas, status Aberto, Ganho e Perdido, motivo de perda, dono, tags, campos personalizados, agrupadores de origens, Visão Única (até 100 origens), Central de Modelos de etapas e cadências de atividade, distribuição automática de dono por percentual, detecção de duplicados por e-mail e telefone com quatro prioridades de mescla e histórico completo do negócio.
 
-Duas regras pesam para o desenho de dados. A API impõe um negócio por contato em cada origem, e um negócio excluído continua ocupando a vaga (https://clint-api.readme.io/reference/post_v1-deals-id). E excluir uma etapa de um modelo usado por várias origens apaga a etapa em todas elas.
+Duas regras pesam para o desenho de dados. Ao mover um negócio de origem pela API, ela recusa se já houver ali um negócio do mesmo contato, e um negócio excluído continua ocupando a vaga (https://clint-api.readme.io/reference/post_v1-deals-id). E excluir uma etapa de um modelo usado por várias origens apaga a etapa em todas elas.
 
 Os indicadores têm um construtor com 10 tipos de gráfico, metas e projeção por dias corridos ou úteis, mas nenhuma fórmula é publicada, nem de conversão, nem de ciclo de venda, nem de tempo de resposta.
 
@@ -54,7 +54,7 @@ Os indicadores têm um construtor com 10 tipos de gráfico, metas e projeção p
 
 Webhooks de entrada com modos Criar, Atualizar e Criar ou atualizar, deduplicando por e-mail ou telefone dentro da origem, histórico de recebimento por 3 meses com reprocessamento, dezenas de checkouts de infoproduto com regras de transição de etapa por evento de compra (https://ajuda.clint.digital/pt-BR/articles/6560777), e webhook de saída disparado por automação, com GET ou POST e desativação depois de 3 falhas, sem autenticação documentada.
 
-A API pública é mais nova e mais completa que o artigo que a apresenta: 90 operações, token por conta com escopos, webhooks de mensageria assinados com HMAC, estados bem definidos para conversa, mensagem, campanha e modelo, e regras finas como o telefone que congela depois da validação no WhatsApp. Ela não traz eventos de CRM nos webhooks. A lista de ERPs do site não tem nenhum artigo de ajuda e foi tratada como promessa. O [documento 05](05-arquitetura-funcional.md) organiza entidades, estados e eventos.
+A API pública é mais nova e mais completa que o artigo que a apresenta: 90 operações, token por conta com escopos, webhooks de SMS, voz e de mensagens recebidas no WhatsApp assinados com HMAC (os de status do WhatsApp, como enviado, entregue e lido, não são assinados, segundo a própria referência), estados bem definidos para conversa, mensagem, campanha e modelo, e regras finas como o telefone que congela depois da validação no WhatsApp. Ela não traz eventos de CRM nos webhooks. A lista de ERPs do site não tem nenhum artigo de ajuda e foi tratada como promessa. O [documento 05](05-arquitetura-funcional.md) organiza entidades, estados e eventos.
 
 ### Equipe, conta e planos
 
